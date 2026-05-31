@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baguihati Branch (SF-2) | Sturdy Fitness</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { --primary: #F5A623; --bg-dark: #050505; --bg-card: linear-gradient(145deg, #121212, #0a0a0a); --text-main: #F8F9FA; --text-muted: #8D99AE; --glass-border: rgba(255, 255, 255, 0.05); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-dark); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; text-transform: uppercase; }
+
+        /* Nav */
+        nav { background: rgba(5, 5, 5, 0.9); backdrop-filter: blur(15px); padding: 1.2rem 5%; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; }
+        .brand-logo { font-size: 1.6rem; font-weight: 900; letter-spacing: 2px; color: #fff; text-decoration: none; }
+        .brand-logo span { color: var(--primary); }
+        .back-btn { color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 8px 18px; border-radius: 30px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .back-btn:hover { background: var(--primary); color: #000; border-color: var(--primary); }
+
+        /* Hero */
+        .branch-hero { height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(to bottom, rgba(5,5,5,0.6), rgba(5,5,5,1)), url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1470&auto=format&fit=crop') center/cover; }
+        .branch-hero h1 { font-size: 3.5rem; letter-spacing: -1px; margin-bottom: 10px; color: var(--primary); }
+        .branch-hero p { font-size: 1.1rem; color: #fff; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+
+        section { padding: 5rem 5%; max-width: 1400px; margin: 0 auto; }
+        .section-title { font-size: 2.2rem; border-bottom: 2px solid var(--primary); display: inline-block; padding-bottom: 5px; margin-bottom: 2rem; color: #fff; }
+
+        /* About Text */
+        .about-block { background: var(--bg-card); padding: 2.5rem; border-radius: 12px; border: 1px solid var(--glass-border); color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 4rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        /* Gallery */
+        .gallery-label { color: var(--primary); font-weight: bold; margin-bottom: 15px; letter-spacing: 1px; text-transform: uppercase; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-bottom: 3rem; }
+        .gallery-grid img { width: 100%; height: 280px; object-fit: cover; border-radius: 8px; filter: grayscale(80%); transition: 0.4s; border: 1px solid var(--glass-border); }
+        .gallery-grid img:hover { filter: grayscale(0%); transform: scale(1.02); }
+
+        /* Team */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+        .team-card { background: rgba(18,18,18,0.8); border-radius: 8px; overflow: hidden; border: 1px solid var(--glass-border); text-align: center; padding-bottom: 1.5rem; transition: 0.3s; }
+        .team-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .team-card img { width: 100%; height: 260px; object-fit: cover; filter: grayscale(100%); transition: 0.3s; }
+        .team-card:hover img { filter: grayscale(0%); }
+        .team-card h4 { margin: 15px 0 5px; font-size: 1.2rem; color: #fff; }
+        .team-card p { color: var(--primary); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+
+        /* Slider */
+        .slider-wrapper { position: relative; max-width: 800px; margin: 0 auto 4rem; border: 4px solid #333; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        .img-background, .img-foreground { width: 100%; display: block; }
+        .img-foreground { position: absolute; top: 0; left: 0; height: 100%; object-fit: cover; clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%); }
+        .slider-control { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+        .slider-line { position: absolute; top: 0; left: 50%; width: 4px; height: 100%; background: var(--primary); pointer-events: none; transform: translateX(-50%); box-shadow: 0 0 15px rgba(245, 166, 35, 0.8); }
+
+        /* Map */
+        .map-container { width: 100%; height: 400px; border-radius: 12px; overflow: hidden; border: 1px solid var(--glass-border); }
+        .map-container iframe { width: 100%; height: 100%; border: none; filter: invert(90%) hue-rotate(180deg); }
+
+        /* Globals */
+        .cta-btn { display: inline-block; background: var(--primary); color: #000; padding: 15px 40px; font-weight: 800; font-family: 'Montserrat', sans-serif; text-decoration: none; border-radius: 4px; transition: 0.3s; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 0 20px rgba(245, 166, 35, 0.4); margin-top: 20px; }
+        .cta-btn:hover { background: #ffbc42; transform: translateY(-3px); }
+
+        .social-sidebar { position: fixed; top: 50%; left: 0; transform: translateY(-50%); display: flex; flex-direction: column; gap: 5px; z-index: 1000; }
+        .social-sidebar a { background: rgba(18, 18, 18, 0.9); color: var(--text-muted); width: 45px; height: 45px; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; border-radius: 0 8px 8px 0; border: 1px solid var(--glass-border); border-left: none; transition: all 0.3s ease; text-decoration: none; }
+        .social-sidebar a:hover { width: 55px; color: #000; background: var(--primary); border-color: var(--primary); }
+
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px; background-color: #25D366; color: #FFF; border-radius: 50%; text-align: center; font-size: 35px; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); z-index: 1000; display: flex; justify-content: center; align-items: center; text-decoration: none; transition: 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); color: #fff; }
+
+        footer { text-align: center; padding: 3rem 2rem; background: #020202; font-size: 0.85rem; color: #555; border-top: 1px solid #111; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="brand-logo">STURDY<span>.</span></a>
+        <a href="index.html#locations" class="back-btn">← Back to Branches</a>
+    </nav>
+
+    <header class="branch-hero">
+        <h1>Baguihati (SF-2)</h1>
+        <p>Mon-Sat: 6am-1pm & 4pm-10pm</p>
+    </header>
+
+    <section>
+        <div class="about-block">
+            The Baguihati branch of Sturdy Fitness is a state-of-the-art facility engineered for serious transformations. Equipped with top-tier biomechanical machines, a dedicated free-weight zone, and fully air-conditioned interiors, this studio provides an elite training environment. Whether you are looking for intense CrossFit sessions or focused hypertrophy training, our on-floor experts are ready to push your limits.
+        </div>
+
+        <h2 class="section-title">Facility Tour</h2>
+        
+        <p class="gallery-label">Exterior & Reception</p>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1593079831268-3381b0c1239b?q=80&w=1469&auto=format&fit=crop" alt="Exterior">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop" alt="Reception">
+        </div>
+
+        <p class="gallery-label">Training Floors</p>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1470&auto=format&fit=crop" alt="Weights">
+            <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1375&auto=format&fit=crop" alt="Cardio">
+        </div>
+
+        <h2 class="section-title" style="margin-top: 2rem;">Baguihati Team</h2>
+        <div class="team-grid">
+            <div class="team-card"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1374&auto=format&fit=crop" alt="Owner"><h4>Mr. Sharma</h4><p>Director</p></div>
+            <div class="team-card"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=1374&auto=format&fit=crop" alt="Trainer"><h4>Priya Das</h4><p>Head of Cardio</p></div>
+            <div class="team-card"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1376&auto=format&fit=crop" alt="Reception"><h4>Anita Sen</h4><p>Front Desk</p></div>
+        </div>
+
+        <h2 class="section-title">Local Results</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Real transformations from the Baguihati floor.</p>
+        <div class="slider-wrapper">
+            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1470&auto=format&fit=crop" class="img-background" alt="After">
+            <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=1469&auto=format&fit=crop" class="img-foreground" id="foreground-img" alt="Before">
+            <div class="slider-line" id="slider-line"></div>
+            <input type="range" min="0" max="100" value="50" class="slider-control" id="slider">
+        </div>
+
+        <h2 class="section-title">Location</h2>
+        <div class="map-container">
+            <iframe src="https://maps.google.com/?q=Salua+Kolkata" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="https://wa.me/919123342041" target="_blank" class="cta-btn">Book Trial at Baguihati</a>
+        </div>
+    </section>
+
+    <div class="social-sidebar">
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-google"></i></a>
+        <a href="mailto:info@sturdyfitness.com"><i class="fas fa-envelope"></i></a>
+        <a href="tel:+919123342041"><i class="fas fa-phone-alt"></i></a>
+    </div>
+
+    <a href="https://wa.me/919123342041" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <footer>
+        <p>Copyright © 2026 STURDY FITNESS. RE-ENGINEERED BY RAJDEEP.</p>
+    </footer>
+
+    <script>
+        const slider = document.getElementById("slider");
+        const foregroundImg = document.getElementById("foreground-img");
+        const sliderLine = document.getElementById("slider-line");
+        slider.addEventListener("input", (e) => {
+            const sliderPos = e.target.value;
+            foregroundImg.style.clipPath = `polygon(0 0, ${sliderPos}% 0, ${sliderPos}% 100%, 0 100%)`;
+            sliderLine.style.left = `${sliderPos}%`;
+        });
+    </script>
+</body>
+</html>
